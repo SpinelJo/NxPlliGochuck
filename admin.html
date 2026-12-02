@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · PLAVE OUR SEAT MAP</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PLAVE CONCERT<small>ADMIN</small></span></a><a class="admin-link" href="index.html">공개 지도 ↗</a></header>
+<main class="shell admin-shell">
+  <section class="intro"><p class="eyebrow">ADMINISTRATOR</p><h1>참석자 관리 <span>✦</span></h1><p class="sub">이름과 공연별 구역을 등록하고 관리합니다.</p></section>
+  <div id="setup-notice" class="notice"><strong>현재 데모 저장 모드</strong><p>지금 입력한 데이터는 이 브라우저에만 저장돼요. 모든 방문자에게 공개하려면 Supabase 설정과 관리자 인증을 연결해야 합니다.</p></div>
+  <section class="admin-panel">
+    <div class="panel-head"><h2 id="form-title">참석자 추가</h2><span id="slots" class="slot-count">0 / 15명</span></div>
+    <form id="attendee-form">
+      <input type="hidden" id="edit-id">
+      <label>이름 또는 닉네임<input id="attendee-name" maxlength="20" required placeholder="예: 민트"></label>
+      <div class="form-label">표시 컬러 <small>사용 가능한 컬러 중 자동 배정 · 최대 15명</small></div>
+      <div id="palette" class="palette-grid"></div>
+      <div class="form-label">공연별 구역 <small>참석하지 않는 공연은 비워두세요.</small></div>
+      <div class="day-fields">
+        <label>첫콘<select id="section-first"></select></label>
+        <label>중콘<select id="section-middle"></select></label>
+        <label>막콘<select id="section-last"></select></label>
+      </div>
+      <div class="form-actions"><button type="button" class="button secondary hidden" id="cancel-edit">취소</button><button class="button primary" type="submit" id="save-button">참석자 추가</button></div>
+    </form>
+  </section>
+  <section class="admin-panel"><div class="panel-head"><h2>등록된 참석자</h2><span class="muted">수정 또는 삭제 가능</span></div><div id="admin-list" class="admin-list"></div><p id="admin-empty" class="empty">등록된 참석자가 없습니다.</p></section>
+  <section class="admin-panel compact"><h2>운영 안내</h2><ul><li>최대 15명까지 등록할 수 있습니다.</li><li>컬러는 15종 고정이며 중복 배정되지 않습니다.</li><li>삭제한 사람의 컬러는 다시 사용할 수 있습니다.</li><li>구역은 개별 좌석이 아닌 구역 단위로만 관리합니다.</li></ul></section>
+</main><div id="toast" class="toast" role="status"></div><script type="module" src="js/admin.js"></script></body></html>

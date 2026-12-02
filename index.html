@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fb">
+  <title>PLAVE CONCERT · OUR SEAT MAP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">P</span><span>PLAVE CONCERT<small>OUR SEAT MAP</small></span></a>
+  <a class="admin-link" href="admin.html">관리자 <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">GOCHUK SKY DOME · JANUARY 2027</p>
+    <h1>우리들의 자리 <span>✦</span></h1>
+    <p class="sub">공연 날짜를 선택하고, 우리들의 위치를 한눈에 확인해 보세요.</p>
+  </section>
+  <nav class="day-tabs" aria-label="공연 날짜">
+    <button class="day-tab active" data-day="첫콘">첫콘</button>
+    <button class="day-tab" data-day="중콘">중콘</button>
+    <button class="day-tab" data-day="막콘">막콘</button>
+  </nav>
+  <section class="map-card">
+    <div class="map-heading"><div><span class="eyebrow">SEATING MAP</span><h2 id="map-title">첫콘 참석 위치</h2></div><span class="live-dot">공개 지도</span></div>
+    <div class="map-viewport" id="map-viewport">
+      <div class="map-inner" id="map-inner">
+        <img src="assets/gocheok-grayscale.png" alt="고척 스카이돔 좌석 배치도" class="seat-map" id="seat-map">
+        <div id="map-markers" class="map-markers" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="map-tools"><span>지도를 확대해 구역을 확인하세요.</span><div><button id="zoom-out" aria-label="축소">−</button><button id="zoom-reset">맞춤</button><button id="zoom-in" aria-label="확대">＋</button></div></div>
+  </section>
+  <section class="people-section">
+    <div class="section-heading"><div><span class="eyebrow">ATTENDEES</span><h2>참석자 <span id="count">0</span></h2></div><input id="search" type="search" placeholder="이름 검색" aria-label="이름 검색"></div>
+    <div id="people-list" class="people-grid"></div>
+    <p id="empty" class="empty hidden">이 공연에 등록된 참석자가 아직 없어요.</p>
+  </section>
+  <footer>OUR SEATS, OUR MEMORIES <span>♥</span></footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body></html>
